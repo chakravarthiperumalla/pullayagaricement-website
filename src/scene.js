@@ -482,17 +482,18 @@ function hero(container, opts) {
       list.forEach(function (s) {
         var shape = new THREE.Shape(s.o.map(function (p) { return new THREE.Vector2(p[0], p[1]); }));
         s.h.forEach(function (h) { shape.holes.push(new THREE.Path(h.map(function (p) { return new THREE.Vector2(p[0], p[1]); }))); });
-        var geo = new THREE.ExtrudeGeometry(shape, { depth: depth, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.012, bevelSegments: 2, curveSegments: 4 });
+        var geo = new THREE.ExtrudeGeometry(shape, { depth: depth, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.005, bevelSegments: 2, curveSegments: 4 });
         var m = new THREE.Mesh(geo, mat); m.position.z = z; logo.add(m);
       });
     }
-    extrude(LOGO_SHAPE.white, 0.26, new THREE.MeshStandardMaterial({ color: '#F4F1EC', roughness: 0.32, metalness: 0.08 }), -0.13);
-    extrude(LOGO_SHAPE.orange, 0.2, new THREE.MeshStandardMaterial({ color: ORANGE, roughness: 0.3, metalness: 0.25, emissive: '#5A2400', emissiveIntensity: 0.25 }), -0.07);
-    logo.scale.setScalar(1.5);
+    // [face, sides]: darker sides keep the lettering crisp on the front face
+    extrude(LOGO_SHAPE.white, 0.16, [new THREE.MeshStandardMaterial({ color: '#FAF7F2', roughness: 0.35, metalness: 0.05, emissive: '#3A3633', emissiveIntensity: 0.35 }), new THREE.MeshStandardMaterial({ color: '#8E8780', roughness: 0.6 })], -0.08);
+    extrude(LOGO_SHAPE.orange, 0.12, [new THREE.MeshStandardMaterial({ color: ORANGE, roughness: 0.32, metalness: 0.15, emissive: '#6A2C00', emissiveIntensity: 0.35 }), new THREE.MeshStandardMaterial({ color: '#8A3D08', roughness: 0.6 })], -0.03);
+    logo.scale.setScalar(1.85);
     var logoHolder = new THREE.Group(); logoHolder.add(logo); root.add(logoHolder);
 
     /* brand tiles travelling up a helix around the logo */
-    var R = 2.75, HH = 5.0, TURNS = 2.0, N = brands.length;
+    var R = 3.0, HH = 5.0, TURNS = 2.0, N = brands.length;
     function helixAt(u) { var a = u * TURNS * Math.PI * 2; return new THREE.Vector3(Math.sin(a) * R, (u - 0.5) * HH, Math.cos(a) * R); }
     var path = [];
     for (var i = 0; i <= 240; i++) path.push(helixAt(i / 240));
@@ -524,7 +525,7 @@ function hero(container, opts) {
     function resize() {
       var w = container.clientWidth || 600, h = container.clientHeight || 500;
       renderer.setSize(w, h, false); camera.aspect = w / h;
-      var dist = 14.2 * Math.max(1, 0.95 / (w / h));
+      var dist = 14.8 * Math.max(1, 0.95 / (w / h));
       camera.position.set(0, 3.4, dist); camera.lookAt(0, 0.1, 0); camera.updateProjectionMatrix();
     }
     var ro = ('ResizeObserver' in window) ? new ResizeObserver(resize) : null;
@@ -570,7 +571,8 @@ function hero(container, opts) {
       root.rotation.y += (yaw + ptr.x * 0.18 - root.rotation.y) * 0.08;
       root.rotation.x += (ptr.y * 0.08 - root.rotation.x) * 0.08;
       // the logo turns gently on its own so the depth reads, but always faces front again
-      logoHolder.rotation.y = -root.rotation.y + (reduced ? 0 : Math.sin(t * 0.6) * 0.38);
+      logoHolder.rotation.y = -root.rotation.y + (reduced ? 0 : Math.sin(t * 0.6) * 0.22);
+      logoHolder.rotation.x = 0.22; // face the raised camera so the lettering reads
       logoHolder.position.y = reduced ? 0 : Math.sin(t * 0.9) * 0.06;
       tiles.forEach(function (sp) {
         var u = (sp.userData.u0 + flow) % 1;
@@ -581,7 +583,7 @@ function hero(container, opts) {
         sp.material.opacity = fade * (0.35 + 0.65 * front);
         var target = (sp === hovered ? 1.25 : 1) * (0.78 + 0.32 * front);
         sp.userData.k += (target - sp.userData.k) * 0.15;
-        sp.scale.set(0.96 * sp.userData.k, 0.48 * sp.userData.k, 1);
+        sp.scale.set(0.84 * sp.userData.k, 0.42 * sp.userData.k, 1);
         sp.renderOrder = front > 0.5 ? 2 : 0;
       });
       if (tip && hovered && !tip.hidden) {

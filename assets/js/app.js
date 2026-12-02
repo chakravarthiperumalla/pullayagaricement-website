@@ -326,7 +326,7 @@
     });
     function fallback() {
       stage.classList.add('no-gl');
-      gl.innerHTML = '<img class="stage-logo" src="assets/img/logo-mark.png" width="240" height="200" alt="">';
+      gl.innerHTML = '<img class="stage-logo" src="assets/img/logo-mark.png" width="686" height="560" alt="">';
     }
     if (!window.PGScene || !PGScene.supported()) { fallback(); return; }
     live = PGScene.hero(gl, {

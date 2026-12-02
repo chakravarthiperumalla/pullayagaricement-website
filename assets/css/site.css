@@ -65,7 +65,7 @@ html[data-lang="te"] h1, html[data-lang="te"] h2, html[data-lang="te"] h3, html[
 .top { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 30; box-shadow: 0 1px 0 rgba(255, 255, 255, .08); }
 .top-in { max-width: var(--wrap); margin: 0 auto; padding: .5rem var(--gut); display: flex; align-items: center; gap: .9rem 1.4rem; flex-wrap: wrap; }
 .brandmark { display: flex; align-items: center; gap: .6rem; text-decoration: none; margin-right: auto; }
-.brandmark img { height: 46px; width: auto; display: block; }
+.brandmark img { height: 58px; width: auto; display: block; }
 .brandmark span { font-stretch: 78%; font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
 .nav { display: flex; gap: .15rem; flex-wrap: wrap; }
 .nav a { display: block; padding: .5rem .75rem; text-decoration: none; font-weight: 600; font-size: .98rem; border-bottom: 3px solid transparent; }
@@ -374,7 +374,7 @@ body { padding-bottom: 57px; }
 @media (min-width: 900px) { .visit { align-items: stretch !important; } .visit-map, .visit-map iframe { min-height: 380px; } }
 
 .foot-word { display: grid; justify-items: start; gap: .3rem; }
-.foot-word img { width: 110px; height: auto; display: block; }
+.foot-word img { width: 170px; height: auto; display: block; }
 .foot-word b { font-size: 1.15rem; }
 
 /* product gallery: photo, then installation videos */
